@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>امتحان المحاسبة الضريبية الشامل (الفوائد، الإهلاك، والاندماج)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --primary: #1e3a8a;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --accent: #0284c7;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --danger: #b91c1c;
+      --danger-bg: #fee2e2;
+      --warning: #b45309;
+      --warning-bg: #fef3c7;
+      --radius: 14px;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+    * { box-sizing: border-box; font-family: 'Cairo', system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.7; }
+    .container { max-width: 980px; margin: 0 auto; padding: 24px 16px 60px; }
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid #e2e8f0;
+      padding: 28px;
+      margin-bottom: 20px;
+    }
+    .hero {
+      text-align: center;
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #0369a1 100%);
+      color: #fff;
+      padding: 36px 24px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+    .hero h1 { margin: 0 0 8px; font-size: 1.75rem; font-weight: 800; }
+    .hero p { margin: 0; opacity: 0.92; font-size: 1.05rem; }
+    .badges { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 16px; }
+    .badge {
+      background: rgba(255,255,255,0.16);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+    .form-group { margin-bottom: 16px; }
+    label { display: block; font-weight: 700; margin-bottom: 6px; color: var(--text); }
+    input[type="text"], input[type="email"], input[type="password"], input[type="url"], textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 1rem;
+      color: var(--text);
+      background: #fff;
+    }
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary-hover);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.15);
+    }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 640px) { .row-2 { grid-template-columns: 1fr; } }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 10px;
+      border: none;
+      font-weight: 700;
+      font-size: 0.96rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-secondary { background: #e2e8f0; color: var(--text); }
+    .btn-secondary:hover { background: #cbd5e1; }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-success:hover { background: #166534; }
+    .btn-warning { background: var(--warning); color: #fff; }
+    .btn-outline { background: transparent; border: 1.5px solid var(--border); color: var(--text); }
+    .btn-outline:hover { background: var(--surface-alt); }
+    .btn-block { width: 100%; padding: 14px; font-size: 1.06rem; }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      background: var(--surface);
+      padding: 14px 20px;
+      border-radius: var(--radius);
+      border: 1px solid #e2e8f0;
+      margin-bottom: 16px;
+    }
+    .timer {
+      font-weight: 800;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-variant-numeric: tabular-nums;
+    }
+    .progress-wrap { background: #e2e8f0; height: 10px; border-radius: 999px; overflow: hidden; margin-bottom: 20px; }
+    .progress-bar { background: linear-gradient(90deg, var(--primary), var(--accent)); height: 100%; width: 0%; transition: width 0.3s ease; }
+    .q-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .q-num { font-weight: 800; color: var(--primary); font-size: 1rem; }
+    .q-text { font-size: 1.12rem; font-weight: 700; margin: 0 0 18px; color: var(--text); }
+    .options { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
+    .option {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 16px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      cursor: pointer;
+      background: #fff;
+      font-weight: 600;
+    }
+    .option.selected { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); }
+    .option input { width: 18px; height: 18px; accent-color: var(--primary); cursor: pointer; }
+    .explain-box {
+      background: var(--surface-alt);
+      border: 1px dashed #94a3b8;
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 20px;
+    }
+    .explain-box label { color: var(--primary); font-size: 0.96rem; margin-bottom: 8px; }
+    .nav-actions { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .q-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(40px, 1fr)); gap: 7px; margin-top: 14px; }
+    .q-dot {
+      height: 36px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .q-dot.answered { background: #dbeafe; border-color: #60a5fa; color: #1e3a8a; }
+    .q-dot.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .lock-banner {
+      background: var(--success-bg);
+      border: 1.5px solid #86efac;
+      color: #14532d;
+      padding: 18px;
+      border-radius: 12px;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .sync-status {
+      margin-top: 10px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.93rem;
+    }
+    .sync-ok { background: #dcfce7; color: #14532d; border: 1px solid #86efac; }
+    .sync-warn { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+    .sync-err { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+    .lock-box {
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 14px; margin: 20px 0; }
+    .stat-card { background: var(--surface-alt); border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px; text-align: center; }
+    .stat-val { font-size: 1.65rem; font-weight: 800; color: var(--primary); }
+    .stat-lbl { font-size: 0.88rem; color: var(--muted); font-weight: 600; }
+    .supervisor-panel {
+      background: #eff6ff;
+      border: 1.5px solid #93c5fd;
+      border-radius: 12px;
+      padding: 18px;
+      margin: 18px 0;
+    }
+    .supervisor-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+    .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+    .filter-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .review-item { border: 1.5px solid #e2e8f0; border-radius: 12px; padding: 18px; margin-bottom: 14px; background: #fff; }
+    .review-item.correct { border-right: 5px solid var(--success); }
+    .review-item.wrong { border-right: 5px solid var(--danger); }
+    .review-item.skipped { border-right: 5px solid var(--warning); }
+    .pill { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 0.82rem; font-weight: 700; }
+    .pill-ok { background: var(--success-bg); color: var(--success); }
+    .pill-bad { background: var(--danger-bg); color: var(--danger); }
+    .pill-warn { background: var(--warning-bg); color: var(--warning); }
+    .ans-line { margin: 6px 0; font-size: 0.96rem; }
+    .user-exp { background: #f8fafc; border-right: 3px solid #64748b; padding: 10px 12px; border-radius: 6px; margin-top: 8px; font-size: 0.94rem; }
+    .model-exp { background: #eff6ff; border-right: 3px solid var(--primary); padding: 10px 12px; border-radius: 6px; margin-top: 8px; font-size: 0.94rem; }
+    .error-msg { color: var(--danger); font-weight: 700; margin-top: 8px; font-size: 0.92rem; }
+    .archive-item {
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .hidden { display: none !important; }
+    @media print { .no-print { display: none !important; } body { background: #fff; } .card { box-shadow: none; border: 1px solid #ccc; } }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="hero">
+      <h1>امتحان المحاسبة الضريبية الشامل</h1>
+      <p>الفوائد المدينة • الإهلاك الضريبي • الاندماج وإعادة التقييم</p>
+      <div class="badges">
+        <span class="badge">إجمالي الأسئلة: 16 سؤالاً كاملاً</span>
+        <span class="badge">إرسال تلقائي لـ Google Sheets</span>
+        <span class="badge">أرشيف محلي للمشرف</span>
+      </div>
+    </div>
+
+    <div id="startScreen" class="card">
+      <h2 style="margin-top:0;">بيانات الطالب</h2>
+      <div class="form-group">
+        <label for="studentName">اسم الطالب / الممتحن</label>
+        <input type="text" id="studentName" placeholder="اكتب اسمك هنا..." />
+      </div>
+      <p style="color:var(--muted); margin-top:0; font-size:0.95rem;">
+        يتم خلط الأسئلة <strong>تلقائياً في كل محاولة</strong>، وكل سؤال يحتوي على كامل معطياته بشكل مستقل. بعد تسليم الامتحان <strong>لا تظهر النتيجة للطالب</strong>، وتُحفظ وتُرسل تلقائياً إلى المشرف في Google Sheet.
+      </p>
+      <button class="btn btn-primary btn-block" onclick="startExam()">بدء الامتحان الآن</button>
+    </div>
+
+    <div id="examScreen" class="hidden">
+      <div class="topbar">
+        <div>
+          <strong id="displayName"></strong>
+          <span style="color:var(--muted); margin-right:8px;" id="answeredCounter">تمت إجابة: 0 / 16</span>
+        </div>
+        <div style="display:flex; gap:10px; align-items:center;">
+          <div class="timer" id="timerDisplay">00:00</div>
+          <button class="btn btn-success" onclick="finishExam(true)">تسليم الامتحان</button>
+        </div>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+
+      <div class="card">
+        <div class="q-header">
+          <span class="q-num" id="qNumber"></span>
+        </div>
+        <p class="q-text" id="qText"></p>
+        <div class="options" id="optionsContainer"></div>
+
+        <div class="explain-box">
+          <label for="userExplanation">اذكر الشرح / التفسير (اختياري):</label>
+          <textarea id="userExplanation" rows="3" placeholder="اكتب هنا خطوات الحل أو سبب اختيارك للإجابة..." oninput="saveExplanation()"></textarea>
+        </div>
+
+        <div class="nav-actions">
+          <button class="btn btn-secondary" id="prevBtn" onclick="prevQuestion()">السؤال السابق</button>
+          <button class="btn btn-primary" id="nextBtn" onclick="nextQuestion()">السؤال التالي</button>
+        </div>
+      </div>
+
+      <div class="card no-print">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <strong>خريطة الأسئلة</strong>
+          <span style="font-size:0.86rem; color:var(--muted);">اضغط على أي رقم للانتقال مباشرة</span>
+        </div>
+        <div class="q-grid" id="questionGrid"></div>
+      </div>
+    </div>
+
+    <div id="lockedScreen" class="hidden">
+      <div class="card">
+        <div class="lock-banner">
+          <h2 style="margin:0 0 6px;">تم تسليم الامتحان بنجاح</h2>
+          <p style="margin:0; font-size:1rem;" id="submittedInfo"></p>
+          <p style="margin:6px 0 0; font-size:0.93rem;">النتيجة مخفية عن الطالب؛ تم حفظها في الأرشيف المحلي وإرسالها إلى Google Sheet الخاص بالمشرف.</p>
+          <div id="syncStatus" class="sync-status sync-warn">جاري التحقق من حالة الإرسال السحابي...</div>
+        </div>
+
+        <div class="lock-box">
+          <h3 style="margin:0 0 10px; color:var(--primary);">دخول المشرف لعرض النتيجة والأرشيف</h3>
+          <div class="row-2" style="align-items:end;">
+            <div class="form-group" style="margin-bottom:0;">
+              <label for="supervisorPassInput">كلمة مرور المشرف</label>
+              <input type="password" id="supervisorPassInput" placeholder="أدخل كلمة المرور..." onkeydown="if(event.key==='Enter') unlockResults();" />
+            </div>
+            <button class="btn btn-primary" style="height:48px;" onclick="unlockResults()">فتح لوحة المشرف</button>
+          </div>
+          <div id="passError" class="error-msg hidden">كلمة المرور غير صحيحة.</div>
+        </div>
+
+        <div class="supervisor-actions">
+          <button class="btn btn-outline" onclick="restartExam()">بدء محاولة لطالب آخر</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="resultScreen" class="hidden">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+          <div>
+            <h2 style="margin:0;">لوحة المشرف — امتحان المحاسبة الضريبية (الاندماج والإهلاك)</h2>
+            <p style="margin:4px 0 0; color:var(--muted);" id="resultStudent"></p>
+          </div>
+          <div class="no-print" style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-secondary" onclick="lockResultsAgain()">إخفاء النتيجة</button>
+            <button class="btn btn-outline" onclick="window.print()">طباعة / حفظ PDF</button>
+            <button class="btn btn-primary" onclick="restartExam()">امتحان جديد</button>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card"><div class="stat-val" id="scoreVal">0 / 0</div><div class="stat-lbl">الدرجة</div></div>
+          <div class="stat-card"><div class="stat-val" id="percentVal">0%</div><div class="stat-lbl">النسبة المئوية</div></div>
+          <div class="stat-card"><div class="stat-val" id="gradeVal">-</div><div class="stat-lbl">التقدير</div></div>
+          <div class="stat-card"><div class="stat-val" id="timeVal">00:00</div><div class="stat-lbl">الوقت المستغرق</div></div>
+        </div>
+
+        <div class="supervisor-panel no-print">
+          <h3 style="margin:0 0 8px; color:var(--primary);">ربط التخزين السحابي (Google Apps Script / Webhook)</h3>
+          <div class="row-2" style="align-items:end;">
+            <div class="form-group" style="margin-bottom:0;">
+              <label for="webhookUrlInput">رابط Web App</label>
+              <input type="url" id="webhookUrlInput" placeholder="https://script.google.com/macros/s/.../exec" />
+            </div>
+            <div style="display:flex; gap:8px;">
+              <button class="btn btn-primary" style="height:48px;" onclick="saveWebhookUrl()">حفظ الرابط</button>
+              <button class="btn btn-success" style="height:48px;" onclick="retryCloudSend()">إعادة إرسال المحاولة</button>
+            </div>
+          </div>
+          <div class="supervisor-actions">
+            <button class="btn btn-success" onclick="sendWhatsApp()">إرسال عبر واتساب</button>
+            <button class="btn btn-warning" onclick="copyReport()">نسخ ملخص النتيجة</button>
+            <button class="btn btn-outline" onclick="downloadJSON()">تحميل JSON للمحاولة</button>
+            <button class="btn btn-outline" onclick="downloadAllArchiveJSON()">تحميل كل الأرشيف (JSON)</button>
+            <button class="btn btn-outline" onclick="clearArchive()">مسح الأرشيف المحلي</button>
+          </div>
+        </div>
+
+        <div class="card" style="padding:18px; margin-bottom:20px; background:#f8fafc;">
+          <h3 style="margin:0 0 10px; color:var(--primary);">الأرشيف المحلي للنتائج المحفوظة (<span id="archiveCount">0</span>)</h3>
+          <div id="archiveList"></div>
+        </div>
+
+        <div class="filter-bar no-print">
+          <button class="btn btn-outline filter-btn active" onclick="filterReview('all', this)">الكل</button>
+          <button class="btn btn-outline filter-btn" onclick="filterReview('correct', this)">الصحيحة</button>
+          <button class="btn btn-outline filter-btn" onclick="filterReview('wrong', this)">الخاطئة</button>
+          <button class="btn btn-outline filter-btn" onclick="filterReview('skipped', this)">غير المجابة</button>
+        </div>
+
+        <div id="reviewContainer"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const SUPERVISOR_PASSWORD = '2026';
+    const DEFAULT_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbx_NcPnI1zI5GsN1cuKkPnzKuIssYupj78_Lx8xtco3w1tTGD8L5-fyZpvbDqXVQC_Z/exec';
+    const STORAGE_KEY_ARCHIVE = 'memo9_images_supervisor_archive_v1';
+    const STORAGE_KEY_WEBHOOK = 'memo9_supervisor_webhook_v1';
+
+    const RAW_QUESTIONS = [{"q": "(1) امتحان سابق: حصل شخص طبيعي على قرض بمبلغ 2,000,000 ج من شخص طبيعي غير خاضع للضريبة بمعدل فائدة 17%، وكان سعر الائتمان المعلن من البنك المركزي 8%، وقد حصل على عوائد دائنة غير خاضعة للضريبة تبلغ 40,000 ج، فإن صافي العوائد المدينة التي تعتبر من التكاليف واجبة الخصم:", "options": ["أ) 280,000 ج", "ب) 320,000 ج", "ج) 120,000 ج", "د) 80,000 ج", "هـ) كل الإجابات خاطئة"], "answer": 4, "explanation": "الإجابة (هـ) لأن القرض تم الحصول عليه من شخص طبيعي غير خاضع للضريبة وبالتالي لم يتحقق الشرط الأول وبالتالي لن توافق مصلحة الضرائب على خصم الفوائد المدينة يعني الفوائد المدينة من الناحية الضريبية = صفر وبالتالي التكاليف المسموح بخصمها ضريبياً = صفر."}, {"q": "(2) امتحان سابق: حصل أحد الأشخاص على قرض لمدة عام من شخص طبيعي خاضع للضريبة لاستخدامه في نشاطه قدره 500,000 ج، فإذا علمت أن: • معدل الفائدة لهذا القرض 20% • سعر الائتمان والخصم المعلن من البنك المركزي في أول يناير 2024 كان 9% • حصلت المنشأة على عوائد دائنة قدرها 30,000 ج نصفها غير خاضعة للضريبة؛ فإن صافي العوائد المدينة التي تعتبر من التكاليف واجبة الخصم (بأسلوب ثاني التي تخصم من الوعاء الضريبي) يكون .........:", "options": ["أ) 100,000 ج", "ب) 60,000 ج", "ج) 70,000 ج", "د) كل الإجابات خاطئة"], "answer": 1, "explanation": "الإجابة (ب) حيث يتم حساب الفوائد المدينة التي تعتبر من التكاليف واجبة الخصم ضريبياً كما يلي: طالما أن القرض والذي = 500,000 ج تم الحصول عليه من شخص خاضع للضريبة. 1- مقارنة: معدل الفائدة المسدد 20% مع ضعف (مثلي) معدل البنك المركزي 2 × 9% = 18% (نختار الأقل 18%). 2- الفوائد المدينة = 500,000 ج قيمة القرض × 18% (الأقل) = 90,000 ج. 3- الفوائد المدينة التي تعتبر من التكاليف واجبة الخصم ضريبياً = 90,000 ج الفوائد المدينة (-) 30,000 ج العوائد الدائنة = 60,000 ج."}, {"q": "(3) امتحان سابق: امتداد للعبارة السابقة يكون الأثر على الوعاء الضريبي:", "options": ["أ) لا أثر على الوعاء", "ب) يضاف إلى الوعاء", "ج) يخصم من الوعاء"], "answer": 1, "explanation": "الإجابة (ب) بما أن: الفوائد المدينة المسددة 500,000 × 20% = 100,000 ج > الفوائد المدينة ضريبياً 60,000 ج. ∴ يضاف الفرق والذي = 40,000 ج إلى الوعاء الضريبي."}, {"q": "(4) عبارة في المحاضرة: حصلت منشأة فردية على قرض بمبلغ 1,000,000 ج وكانت الفوائد المدينة المسددة 240,000 ج (يعني معدل الفائدة المسدد 24%) من شخص طبيعي خاضع للضريبة، علماً بأن: • معدل الائتمان المعلن لدى البنك المركزي 10%؛ فإن العوائد المدينة التي تعتبر من التكاليف واجبة الخصم من الوعاء الضريبي يكون:", "options": ["أ) 240,000 ج", "ب) 100,000 ج", "ج) 200,000 ج", "د) إجابة أخرى"], "answer": 2, "explanation": "الإجابة (ج) حيث يتم حساب الفوائد المدينة التي تعتبر من التكاليف واجبة الخصم ضريبياً كما يلي: طالما أن القرض والذي = 1,000,000 ج تم الحصول عليه من شخص خاضع للضريبة. 1- مقارنة: معدل الفائدة المسدد 24% مع ضعف (مثلي) معدل البنك المركزي 20% (نختار الأقل 20%). 2- الفوائد المدينة = 1,000,000 ج قيمة القرض × 20% (الأقل) = 200,000 ج. 3- الفوائد المدينة التي تعتبر من التكاليف واجبة الخصم ضريبياً = 200,000 ج الفوائد المدينة (-) صفر الفوائد الدائنة = 200,000 ج."}, {"q": "(5) عبارة في المحاضرة: امتداد للعبارة السابقة يكون الأثر على الوعاء الضريبي:", "options": ["أ) لا أثر على الوعاء", "ب) يضاف إلى الوعاء", "ج) يخصم من الوعاء"], "answer": 1, "explanation": "الإجابة (ب) بما أن: الفوائد المدينة المسددة 240,000 ج > الفوائد المدينة ضريبياً 200,000 ج. ∴ يضاف الفرق والذي = 40,000 ج إلى الوعاء الضريبي."}, {"q": "(6) عبارة في المحاضرة: حصلت منشأة فردية على قرض بمبلغ 1,000,000 ج وكانت الفوائد المدينة المسددة 120,000 ج (يعني معدل الفائدة المسدد 12%) من شخص طبيعي خاضع للضريبة، علماً بأن: • معدل الائتمان المعلن لدى البنك المركزي 10%؛ 1- فإن العوائد المدينة التي تعتبر من التكاليف واجبة الخصم من الوعاء الضريبي يكون:", "options": ["أ) 120,000 ج", "ب) 100,000 ج", "ج) 200,000 ج", "د) إجابة أخرى"], "answer": 0, "explanation": "الإجابة (أ) حيث يتم حساب الفوائد المدينة التي تعتبر من التكاليف واجبة الخصم ضريبياً كما يلي: طالما أن القرض والذي = 1,000,000 ج تم الحصول عليه من شخص خاضع للضريبة. 1- مقارنة: معدل الفائدة المسدد 12% مع ضعف (مثلي) معدل البنك المركزي 20% (نختار الأقل 12%). 2- الفوائد المدينة = 1,000,000 ج قيمة القرض × 12% (الأقل) = 120,000 ج. 3- الفوائد المدينة التي تعتبر من التكاليف واجبة الخصم ضريبياً = 120,000 ج الفوائد المدينة (-) صفر الفوائد الدائنة = 120,000 ج."}, {"q": "(7) عبارة في المحاضرة: امتداد للعبارة السابقة يكون الأثر على الوعاء الضريبي:", "options": ["أ) لا أثر على الوعاء", "ب) يضاف إلى الوعاء", "ج) يخصم من الوعاء"], "answer": 0, "explanation": "الإجابة (أ) لأن: الفوائد المدينة المسددة 120,000 ج = الفوائد المدينة ضريبياً 120,000 ج."}, {"q": "(8) امتحان سابق — عند احتساب الإهلاك من وجهة النظر الضريبية لكل من الشهرة والأثاث يتم احتساب الإهلاك بطريقة:", "options": ["أ) القسط الثابت للبند الأول والقسط المتناقص للبند الثاني", "ب) القسط الثابت للبندين", "ج) القسط المتناقص للبند الأول والقسط الثابت للبند الثاني", "د) القسط المتناقص للبندين", "هـ) لا شيء مما سبق"], "answer": 0, "explanation": "الإجابة (أ) خد بالك: نفس العبارة السابقة جت بس كانت طائرات وسيارات أوعى تنسى أن: الطائرات تهلك بطريقة القسط الثابت أما السيارات تهلك بطريقة القسط المتناقص."}, {"q": "(9) امتحان سابق — بلغت القيمة الدفترية للسيارات بإحدى المنشآت الصناعية في بداية العام 200,000 ج وقد تم شراء سيارات جديدة خلال العام بمبلغ 300,000 ج وقد تم استخدامها، وقد تم بيع سيارات بمبلغ 492,000 ج في منتصف العام، فإن إهلاك السيارات يكون:", "options": ["أ) 2,000 ج", "ب) 87,500 ج", "ج) 125,000 ج", "د) 8,000 ج", "هـ) لا شيء مما سبق"], "answer": 3, "explanation": "أساس الإهلاك = 200,000 + 300,000 - 492,000 = +8,000 ج (في حدود 10,000 ج) وبالتالي يتم إهلاك السيارات بالكامل بمبلغ 8,000 ج."}, {"q": "3 - تخصم الضريبة الأجنبية التي تقوم الشركة بأدائها عن أرباحها المحققة بالخارج من الضريبة المستحقة عليها بشرط ألا يتجاوز الخصم الضريبة واجبة السداد في مصر عن الأرباح المحققة بالخارج:", "options": ["أ) العبارة صحيحة", "ب) العبارة خاطئة"], "answer": 0, "explanation": "الإجابة (أ)."}, {"q": "4 - تخصم الضريبة الأجنبية التي تقوم بأدائها شركة مقيمة عن أرباحها المحققة في الخارج من الضريبة المستحقة عليها حتى لو كانت أكبر من الضريبة المحصلة عن هذه الأرباح:", "options": ["أ) العبارة صحيحة", "ب) العبارة خاطئة"], "answer": 1, "explanation": "الإجابة (ب) حيث يجوز خصم الضريبة الأجنبية بشرط أن لا تتجاوز الضريبة واجبة السداد في مصر."}, {"q": "5 - بلغت أرباح إحدى الشركات المساهمة بمدينة الإسكندرية عن أعمالها بالخارج 100,000 ج سدد عنها بالخارج ضريبة 27%، فإن الضريبة الأجنبية التي تخصم من الوعاء تكون:", "options": ["أ) 30,000 ج", "ب) 20,000 ج", "ج) 22500 ج", "د) 22250 ج", "هـ) كل الإجابات خاطئة"], "answer": 2, "explanation": "الإجابة (ج) حيث يتم مقارنة: الضريبة الأجنبية (الضريبة المسددة في الخارج) 100,000 × 27% = 27,000 ج مع الضريبة واجبة السداد في مصر عن الأرباح المحققة في الخارج 100,000 × 22.5% = 22,500 ج، نختار الأقل = 22,500 ج."}, {"q": "6 - حصلت إحدى شركات التضامن على قرض من البنك الأهلي لمدة عام لاستخدامه في نشاطها وقدره 600,000 ج بمعدل فائدة 18%، وذلك في أول يناير 2024، فإذا علمت أن: — سعر الائتمان والخصم المعلن من البنك المركزي في أول يناير 2024 كان 10% — متوسط صافي حقوق الملكية 200,000 ج — حصلت الشركة عوائد 50,000 ج (منها 18,000 ج غير خاضعة للضريبة)؛ فإن صافي العوائد المدينة التي تعتبر من عناصر التكاليف واجبة الخصم عن عام 2024 تكون:", "options": ["أ) 40,000 ج", "ب) 58,000 ج", "ج) 70,000 ج", "د) 88,000 ج", "هـ) كل الإجابات خاطئة"], "answer": 4, "explanation": "الإجابة (هـ) لأن الرقم الصحيح هو 22,000 ج وتم حسابه عن طريق الـ (4) خطوات التالية: 1- تحديد الحد الأقصى للقروض: متوسط القروض 600,000 ج مع (2) مثلي متوسط حقوق الملكية 2 × 200,000 = 400,000 ج (الأقل 400,000 ج). 2- مقارنة معدل الفائدة بضعف (مثلي) معدل الائتمان: 18% مع 20% (الأقل 18%). 3- الفوائد المدينة = 400,000 × 18% = 72,000 ج. 4- الفوائد المدينة واجبة الخصم ضريبياً = 72,000 (-) 50,000 = 22,000 ج."}, {"q": "خد بالك: لو الدكتور جابلك نفس العبارة السابقة رقم (2) بس قالك أن الشركة حصلت على القرض وذلك في أول يناير 2022 وسألك عن صافي العوائد المدينة التي تعتبر من عناصر التكاليف واجبة الخصم عن عام 2023 تكون:", "options": ["أ) 40,000 ج", "ب) 58,000 ج", "ج) 70,000 ج", "د) 88,000 ج", "هـ) كل الإجابات خاطئة"], "answer": 1, "explanation": "الإجابة (ب) وتم حساب هذا الرقم عن طريق الـ (4) خطوات التالية: 1- تحديد الحد الأقصى للقروض: متوسط القروض 600,000 ج مع (4) أمثال متوسط حقوق الملكية 4 × 200,000 = 800,000 ج (الأقل 600,000 ج). 2- مقارنة معدل الفائدة بضعف (مثلي) معدل الائتمان: 18% مع 20% (الأقل 18%). 3- الفوائد المدينة = 600,000 × 18% = 108,000 ج. 4- الفوائد المدينة واجبة الخصم ضريبياً = 108,000 (-) 50,000 = 58,000 ج."}, {"q": "خد بالك كمان: لو الدكتور جابلك نفس العبارة السابقة رقم (2) بس قالك أن الشركة حصلت على القرض وذلك في أول يناير 2022 وسألك عن صافي العوائد المدينة التي تعتبر من عناصر التكاليف واجبة الخصم عن عام 2024 (أو 2025 أو 2026 أو 2027) تكون:", "options": ["أ) 40,000 ج", "ب) 58,000 ج", "ج) 70,000 ج", "د) 88,000 ج", "هـ) كل الإجابات خاطئة"], "answer": 1, "explanation": "الإجابة (ب) وتم حساب هذا الرقم عن طريق الـ (4) خطوات التالية: 1- تحديد الحد الأقصى للقروض: متوسط القروض 600,000 ج مع (3) أمثال متوسط حقوق الملكية 3 × 200,000 = 600,000 ج (الأقل 600,000 ج). 2- مقارنة معدل الفائدة بضعف (مثلي) معدل الائتمان: 18% مع 20% (الأقل 18%). 3- الفوائد المدينة = 600,000 × 18% = 108,000 ج. 4- الفوائد المدينة واجبة الخصم ضريبياً = 108,000 (-) 50,000 = 58,000 ج."}, {"q": "7 - إحدى شركات التوصية البسيطة حصلت على قرض من البنك الأهلي لاستخدامه في نشاطها بمبلغ مليون جنيه لمدة عام وذلك في أول يناير 2025، فإذا علمت ما يلي: — أن العوائد المدينة المسددة عن هذا القرض عن عام 2025 كانت 150,000 ج (يعني معدل الفائدة المسدد = 15%) — أن سعر الائتمان والخصم المعلن من البنك المركزي في أول يناير 2025 كان 10% — أن متوسط صافي حقوق الملكية 200,000 ج؛ فإن الأثر على الوعاء الضريبي يكون:", "options": ["أ) إضافة 150,000 ج", "ب) خصم 150,000 ج", "ج) إضافة 60,000 ج", "د) إضافة 90,000 ج", "هـ) كل الإجابات خاطئة"], "answer": 3, "explanation": "الإجابة (د) لمعرفة سبب هذا الاختيار يتم عمل الـ (4) خطوات التالية: مقارنة معدل الفائدة بضعف (مثلي) معدل الائتمان 15% مع 20% (الأقل 15%)؛ الفوائد المدينة المعتمدة = 150,000 ج، وبمقارنة الحد الأقصى للقروض (3 أمثال 200,000 = 600,000 ج) مع 1,000,000 ج يُضاف الفرق 90,000 ج إلى الوعاء الضريبي."}];
+
+    let examQuestions = [];
+    let currentIndex = 0;
+    let userAnswers = [];
+    let userExplanations = [];
+    let timerInterval = null;
+    let secondsElapsed = 0;
+    let currentFilter = 'all';
+    let lastSummaryText = '';
+    let lastResultPayload = null;
+    let lastReviewSnapshot = null;
+
+    function getWebhookUrl() {
+      const saved = localStorage.getItem(STORAGE_KEY_WEBHOOK);
+      return (saved !== null ? saved : DEFAULT_WEBHOOK_URL).trim();
+    }
+
+    function saveWebhookUrl() {
+      const val = document.getElementById('webhookUrlInput').value.trim();
+      localStorage.setItem(STORAGE_KEY_WEBHOOK, val);
+      alert('تم حفظ رابط التخزين السحابي.');
+    }
+
+    function getArchive() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY_ARCHIVE) || '[]');
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveToArchive(record) {
+      const list = getArchive();
+      list.unshift(record);
+      localStorage.setItem(STORAGE_KEY_ARCHIVE, JSON.stringify(list.slice(0, 100)));
+    }
+
+    function clearArchive() {
+      if (!confirm('هل تريد مسح جميع النتائج المحفوظة في الأرشيف المحلي لهذا المتصفح؟')) return;
+      localStorage.removeItem(STORAGE_KEY_ARCHIVE);
+      renderArchiveList();
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = copy[i];
+        copy[i] = copy[j];
+        copy[j] = tmp;
+      }
+      return copy;
+    }
+
+    function formatTime(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, '0');
+      const s = String(sec % 60).padStart(2, '0');
+      return m + ':' + s;
+    }
+
+    function startExam() {
+      const name = document.getElementById('studentName').value.trim() || 'ممتحن';
+      document.getElementById('displayName').textContent = 'الطالب: ' + name;
+
+      examQuestions = shuffleArray(RAW_QUESTIONS);
+      currentIndex = 0;
+      userAnswers = new Array(examQuestions.length).fill(null);
+      userExplanations = new Array(examQuestions.length).fill('');
+      secondsElapsed = 0;
+
+      document.getElementById('startScreen').classList.add('hidden');
+      document.getElementById('lockedScreen').classList.add('hidden');
+      document.getElementById('resultScreen').classList.add('hidden');
+      document.getElementById('examScreen').classList.remove('hidden');
+
+      clearInterval(timerInterval);
+      timerInterval = setInterval(function() {
+        secondsElapsed++;
+        document.getElementById('timerDisplay').textContent = formatTime(secondsElapsed);
+      }, 1000);
+
+      buildGrid();
+      renderQuestion();
+    }
+
+    function buildGrid() {
+      const grid = document.getElementById('questionGrid');
+      grid.innerHTML = '';
+      examQuestions.forEach(function(_, idx) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'q-dot';
+        btn.textContent = idx + 1;
+        btn.onclick = function() {
+          currentIndex = idx;
+          renderQuestion();
+        };
+        grid.appendChild(btn);
+      });
+    }
+
+    function updateGrid() {
+      const dots = document.querySelectorAll('.q-dot');
+      let answeredCount = 0;
+      dots.forEach(function(dot, idx) {
+        dot.classList.remove('active', 'answered');
+        if (userAnswers[idx] !== null) {
+          dot.classList.add('answered');
+          answeredCount++;
+        }
+        if (idx === currentIndex) dot.classList.add('active');
+      });
+      document.getElementById('answeredCounter').textContent = 'تمت إجابة: ' + answeredCount + ' / ' + examQuestions.length;
+      document.getElementById('progressBar').style.width = ((answeredCount / examQuestions.length) * 100) + '%';
+    }
+
+    function renderQuestion() {
+      const q = examQuestions[currentIndex];
+      document.getElementById('qNumber').textContent = 'السؤال ' + (currentIndex + 1) + ' من ' + examQuestions.length;
+      document.getElementById('qText').textContent = q.q;
+
+      const container = document.getElementById('optionsContainer');
+      container.innerHTML = '';
+      q.options.forEach(function(opt, i) {
+        const label = document.createElement('label');
+        label.className = 'option' + (userAnswers[currentIndex] === i ? ' selected' : '');
+        const radio = document.createElement('input');
+        radio.type = 'radio';
+        radio.name = 'qopt';
+        radio.checked = userAnswers[currentIndex] === i;
+        radio.onchange = function() {
+          userAnswers[currentIndex] = i;
+          renderQuestion();
+        };
+        const span = document.createElement('span');
+        span.textContent = opt;
+        label.appendChild(radio);
+        label.appendChild(span);
+        container.appendChild(label);
+      });
+
+      document.getElementById('userExplanation').value = userExplanations[currentIndex] || '';
+      document.getElementById('prevBtn').disabled = currentIndex === 0;
+      document.getElementById('nextBtn').textContent = currentIndex === examQuestions.length - 1 ? 'تسليم الامتحان' : 'السؤال التالي';
+      updateGrid();
+    }
+
+    function saveExplanation() {
+      userExplanations[currentIndex] = document.getElementById('userExplanation').value;
+    }
+
+    function prevQuestion() {
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderQuestion();
+      }
+    }
+
+    function nextQuestion() {
+      if (currentIndex < examQuestions.length - 1) {
+        currentIndex++;
+        renderQuestion();
+      } else {
+        finishExam(true);
+      }
+    }
+
+    async function sendToCloud(payload) {
+      const url = getWebhookUrl();
+      const statusEl = document.getElementById('syncStatus');
+      if (!url) {
+        statusEl.className = 'sync-status sync-warn';
+        statusEl.textContent = 'تم الحفظ في الأرشيف المحلي فقط (لم يتم ضبط رابط Google Sheets بعد).';
+        return;
+      }
+      try {
+        await fetch(url, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        statusEl.className = 'sync-status sync-ok';
+        statusEl.textContent = 'تم إرسال النتيجة تلقائياً إلى Google Sheet الخاص بالمشرف وحفظها محلياً.';
+      } catch (err) {
+        statusEl.className = 'sync-status sync-err';
+        statusEl.textContent = 'تعذر الإرسال السحابي الآن؛ النتيجة محفوظة محلياً ويمكن إعادة إرسالها من لوحة المشرف.';
+      }
+    }
+
+    function finishExam(askConfirm) {
+      if (askConfirm) {
+        const unanswered = userAnswers.filter(function(a) { return a === null; }).length;
+        if (unanswered > 0) {
+          if (!confirm('لا يزال هناك ' + unanswered + ' سؤال لم تتم الإجابة عنه. هل تريد تسليم الامتحان؟')) {
+            return;
+          }
+        }
+      }
+      clearInterval(timerInterval);
+
+      const studentName = document.getElementById('studentName').value.trim() || 'ممتحن';
+      let correct = 0, wrong = 0, skipped = 0;
+      const details = examQuestions.map(function(q, idx) {
+        const ua = userAnswers[idx];
+        let status = 'skipped';
+        if (ua === null) skipped++;
+        else if (ua === q.answer) { correct++; status = 'correct'; }
+        else wrong++;
+        return {
+          number: idx + 1,
+          question: q.q,
+          userAnswer: ua !== null ? q.options[ua] : null,
+          correctAnswer: q.options[q.answer],
+          explanation: q.explanation,
+          status: status,
+          userExplanation: userExplanations[idx] || ''
+        };
+      });
+
+      const total = examQuestions.length;
+      const pct = Math.round((correct / total) * 100);
+      let grade = 'راسب';
+      if (pct >= 85) grade = 'ممتاز';
+      else if (pct >= 75) grade = 'جيد جداً';
+      else if (pct >= 65) grade = 'جيد';
+      else if (pct >= 50) grade = 'مقبول';
+
+      const timeStr = formatTime(secondsElapsed);
+      const nowStr = new Date().toLocaleString('ar-EG');
+
+      lastSummaryText =
+        'تقرير نتيجة امتحان المحاسبة الضريبية (الفوائد، الإهلاك، الاندماج)\n' +
+        'الطالب: ' + studentName + '\n' +
+        'التاريخ: ' + nowStr + '\n' +
+        'الدرجة: ' + correct + ' / ' + total + ' (' + pct + '%)\n' +
+        'التقدير: ' + grade + '\n' +
+        'الصحيحة: ' + correct + ' | الخاطئة: ' + wrong + ' | غير المجابة: ' + skipped + '\n' +
+        'الوقت المستغرق: ' + timeStr;
+
+      lastResultPayload = {
+        exam: 'امتحان المحاسبة الضريبية - الفوائد والإهلاك والاندماج',
+        student: studentName,
+        timestamp: new Date().toISOString(),
+        dateLabel: nowStr,
+        score: correct,
+        total: total,
+        percent: pct,
+        grade: grade,
+        correct: correct,
+        wrong: wrong,
+        skipped: skipped,
+        time: timeStr,
+        details: details
+      };
+
+      lastReviewSnapshot = details;
+      saveToArchive(lastResultPayload);
+      applyPayloadToResultScreen(lastResultPayload);
+
+      document.getElementById('submittedInfo').textContent = 'الطالب: ' + studentName + ' — وقت التسليم: ' + nowStr;
+      document.getElementById('supervisorPassInput').value = '';
+      document.getElementById('passError').classList.add('hidden');
+      document.getElementById('examScreen').classList.add('hidden');
+      document.getElementById('resultScreen').classList.add('hidden');
+      document.getElementById('lockedScreen').classList.remove('hidden');
+
+      sendToCloud(lastResultPayload);
+    }
+
+    function applyPayloadToResultScreen(payload) {
+      lastResultPayload = payload;
+      lastReviewSnapshot = payload.details || [];
+      lastSummaryText =
+        'تقرير نتيجة امتحان المحاسبة الضريبية (الفوائد، الإهلاك، الاندماج)\n' +
+        'الطالب: ' + payload.student + '\n' +
+        'التاريخ: ' + (payload.dateLabel || payload.timestamp) + '\n' +
+        'الدرجة: ' + payload.score + ' / ' + payload.total + ' (' + payload.percent + '%)\n' +
+        'التقدير: ' + payload.grade + '\n' +
+        'الصحيحة: ' + payload.correct + ' | الخاطئة: ' + payload.wrong + ' | غير المجابة: ' + payload.skipped + '\n' +
+        'الوقت المستغرق: ' + payload.time;
+
+      document.getElementById('resultStudent').textContent = 'الطالب: ' + payload.student + ' — ' + (payload.dateLabel || payload.timestamp);
+      document.getElementById('scoreVal').textContent = payload.score + ' / ' + payload.total;
+      document.getElementById('percentVal').textContent = payload.percent + '%';
+      document.getElementById('gradeVal').textContent = payload.grade;
+      document.getElementById('timeVal').textContent = payload.time;
+    }
+
+    function renderArchiveList() {
+      const list = getArchive();
+      document.getElementById('archiveCount').textContent = list.length;
+      const box = document.getElementById('archiveList');
+      if (!list.length) {
+        box.innerHTML = '<p style="color:var(--muted); margin:0;">لا توجد نتائج محفوظة محلياً بعد.</p>';
+        return;
+      }
+      box.innerHTML = '';
+      list.forEach(function(item, i) {
+        const div = document.createElement('div');
+        div.className = 'archive-item';
+        div.innerHTML =
+          '<div><strong>' + escapeHtml(item.student) + '</strong> — ' +
+          escapeHtml(item.score + '/' + item.total + ' (' + item.percent + '%) — ' + item.grade) +
+          ' | ⏱ ' + escapeHtml(item.time || '-') +
+          '<br><span style="font-size:0.84rem; color:var(--muted);">' + escapeHtml(item.dateLabel || item.timestamp) + '</span></div>' +
+          '<button class="btn btn-outline" onclick="loadArchiveItem(' + i + ')">عرض التفاصيل</button>';
+        box.appendChild(div);
+      });
+    }
+
+    function loadArchiveItem(index) {
+      const list = getArchive();
+      if (!list[index]) return;
+      applyPayloadToResultScreen(list[index]);
+      currentFilter = 'all';
+      document.querySelectorAll('.filter-btn').forEach(function(b) { b.classList.remove('active'); });
+      document.querySelector('.filter-btn').classList.add('active');
+      renderReview();
+    }
+
+    function retryCloudSend() {
+      if (!lastResultPayload) return;
+      sendToCloud(lastResultPayload);
+    }
+
+    function unlockResults() {
+      const entered = document.getElementById('supervisorPassInput').value.trim();
+      if (entered === SUPERVISOR_PASSWORD) {
+        document.getElementById('passError').classList.add('hidden');
+        document.getElementById('lockedScreen').classList.add('hidden');
+        document.getElementById('resultScreen').classList.remove('hidden');
+        document.getElementById('webhookUrlInput').value = getWebhookUrl();
+
+        renderArchiveList();
+        currentFilter = 'all';
+        document.querySelectorAll('.filter-btn').forEach(function(b) { b.classList.remove('active'); });
+        document.querySelector('.filter-btn').classList.add('active');
+        renderReview();
+      } else {
+        document.getElementById('passError').classList.remove('hidden');
+      }
+    }
+
+    function lockResultsAgain() {
+      document.getElementById('supervisorPassInput').value = '';
+      document.getElementById('resultScreen').classList.add('hidden');
+      document.getElementById('lockedScreen').classList.remove('hidden');
+    }
+
+    function sendWhatsApp() {
+      const url = 'https://wa.me/?text=' + encodeURIComponent(lastSummaryText);
+      window.open(url, '_blank');
+    }
+
+    function copyReport() {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(lastSummaryText).then(function() {
+          alert('تم نسخ ملخص النتيجة بنجاح.');
+        });
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = lastSummaryText;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        alert('تم نسخ ملخص النتيجة بنجاح.');
+      }
+    }
+
+    function downloadJSON() {
+      if (!lastResultPayload) return;
+      const blob = new Blob([JSON.stringify(lastResultPayload, null, 2)], { type: 'application/json;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'tax_exam_result_' + (lastResultPayload.student || 'student').replace(/\s+/g, '_') + '.json';
+      a.click();
+    }
+
+    function downloadAllArchiveJSON() {
+      const list = getArchive();
+      const blob = new Blob([JSON.stringify(list, null, 2)], { type: 'application/json;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'tax_exam_all_results.json';
+      a.click();
+    }
+
+    function filterReview(type, btn) {
+      currentFilter = type;
+      document.querySelectorAll('.filter-btn').forEach(function(b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      renderReview();
+    }
+
+    function renderReview() {
+      const box = document.getElementById('reviewContainer');
+      box.innerHTML = '';
+      const rows = lastReviewSnapshot || [];
+      rows.forEach(function(item, idx) {
+        const status = item.status || 'skipped';
+        if (currentFilter !== 'all' && currentFilter !== status) return;
+
+        const div = document.createElement('div');
+        div.className = 'review-item ' + status;
+
+        const pillClass = status === 'correct' ? 'pill-ok' : (status === 'wrong' ? 'pill-bad' : 'pill-warn');
+        const pillText = status === 'correct' ? 'إجابة صحيحة' : (status === 'wrong' ? 'إجابة خاطئة' : 'لم يُجب عليه');
+
+        const userExpHtml = item.userExplanation
+          ? '<div class="user-exp"><strong>شرح الطالب:</strong> ' + escapeHtml(item.userExplanation) + '</div>'
+          : '';
+
+        div.innerHTML =
+          '<div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:8px;">' +
+            '<strong>س' + (item.number || (idx + 1)) + '</strong>' +
+            '<span class="pill ' + pillClass + '">' + pillText + '</span>' +
+          '</div>' +
+          '<div style="font-weight:700; margin-bottom:8px;">' + escapeHtml(item.question) + '</div>' +
+          '<div class="ans-line"><strong>إجابة الطالب:</strong> ' + escapeHtml(item.userAnswer || '—') + '</div>' +
+          '<div class="ans-line" style="color:var(--success);"><strong>الإجابة الصحيحة:</strong> ' + escapeHtml(item.correctAnswer || '—') + '</div>' +
+          userExpHtml +
+          '<div class="model-exp"><strong>الشرح النموذجي:</strong> ' + escapeHtml(item.explanation || '') + '</div>';
+        box.appendChild(div);
+      });
+    }
+
+    function restartExam() {
+      document.getElementById('resultScreen').classList.add('hidden');
+      document.getElementById('lockedScreen').classList.add('hidden');
+      document.getElementById('startScreen').classList.remove('hidden');
+    }
+  </script>
+</body>
+</html>
